@@ -1,0 +1,11 @@
+
+2 - git commit--amed-m"novamensagem"
+3 - sistm de contrlo de versao dist gratuito e open-source
+4 - git checkout
+5 - git push loc p/ rem
+6 - gera uma nova versao do cod somente no final
+7 - uder.email seuemail@
+8 - git init inicializar um rep
+9 - git scvd e github plat de hosp de cod para controle de versao utilizando o git
+10- git clone /<url> -branch <nome-da-branch> -single-branch
+git clone criar copia de um rep existente 

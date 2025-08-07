@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+  <meta charset="UTF-8">
+  <title>Simulador de Estoque</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background-color: #f2f2f2;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      height: 100vh;
+    }
+
+    .container {
+      background-color: white;
+      padding: 30px;
+      border-radius: 12px;
+      box-shadow: 0 0 12px rgba(0,0,0,0.1);
+      width: 300px;
+    }
+
+    h2 {
+      text-align: center;
+      color: #333;
+    }
+
+    label, input {
+      display: block;
+      margin-bottom: 10px;
+      width: 100%;
+    }
+
+    input {
+      padding: 8px;
+      border: 1px solid #ccc;
+      border-radius: 6px;
+    }
+
+    button {
+      width: 100%;
+      padding: 10px;
+      background-color: #4CAF50;
+      color: white;
+      font-weight: bold;
+      border: none;
+      border-radius: 6px;
+      cursor: pointer;
+    }
+
+    button:hover {
+      background-color: #45a049;
+    }
+
+    .success {
+      color: green;
+      margin-top: 10px;
+    }
+
+    .error {
+      color: red;
+      margin-top: 10px;
+    }
+
+    .status {
+      margin-top: 15px;
+      font-weight: bold;
+    }
+
+    .log {
+      background: #f9f9f9;
+      border: 1px solid #ddd;
+      padding: 10px;
+      margin-top: 15px;
+      max-height: 150px;
+      overflow-y: auto;
+      font-size: 14px;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <h2>🛒 Simulador de Estoque</h2>
+
+    <label>Operação (1-Adicionar, 2-Retirar):</label>
+    <input type="number" id="operacao" placeholder="Ex: 1">
+
+    <label>Quantidade:</label>
+    <input type="number" id="quantidade" placeholder="Ex: 3">
+
+    <button onclick="simularEstoque()">Executar</button>
+
+    <div id="resultado" class="status"></div>
+    <div id="estoqueAtual" class="status"></div>
+
+    <div class="log" id="historico"></div>
+  </div>
+
+  <script>
+    let estoque = 5;
+    const resultado = document.getElementById('resultado');
+    const estoqueAtual = document.getElementById('estoqueAtual');
+    const historico = document.getElementById('historico');
+
+    function atualizarEstoqueExibido() {
+      estoqueAtual.innerText = `📦 Estoque atual: ${estoque}`;
+    }
+
+    function adicionarAoHistorico(texto) {
+      const time = new Date().toLocaleTimeString();
+      historico.innerHTML += `<div>[${time}] ${texto}</div>`;
+    }
+
+    function simularEstoque() {
+      const operacao = parseInt(document.getElementById('operacao').value);
+      const quantidade = parseInt(document.getElementById('quantidade').value);
+
+      if (isNaN(operacao) || isNaN(quantidade)) {
+        resultado.innerText = '⚠️ Preencha os dois campos com números.';
+        resultado.className = 'error';
+        return;
+      }
+
+      if (operacao === 1) {
+        estoque += quantidade;
+        resultado.innerText = `✅ Adicionado com sucesso! Novo estoque: ${estoque}`;
+        resultado.className = 'success';
+        adicionarAoHistorico(`Adicionou ${quantidade} unidade(s).`);
+      } else if (operacao === 2) {
+        if (quantidade <= estoque) {
+          estoque -= quantidade;
+          resultado.innerText = `✅ Retirado com sucesso! Novo estoque: ${estoque}`;
+          resultado.className = 'success';
+          adicionarAoHistorico(`Retirou ${quantidade} unidade(s).`);
+        } else {
+          resultado.innerText = '❌ Estoque insuficiente!';
+          resultado.className = 'error';
+          adicionarAoHistorico(`Tentativa falha: quis retirar ${quantidade}, mas só havia ${estoque}.`);
+        }
+      } else {
+        resultado.innerText = '⚠️ Operação inválida. Use 1 ou 2.';
+        resultado.className = 'error';
+      }
+
+      atualizarEstoqueExibido();
+      document.getElementById('operacao').value = '';
+      document.getElementById('quantidade').value = '';
+    }
+
+    // Mostrar estoque inicial ao carregar
+    atualizarEstoqueExibido();
+  </script>
+</body>
+</html>
